@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✦ net-chef.exe ✦</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="desktop-workspace">
+
+    <!-- MAIN INPUT WINDOW -->
+    <div class="chrome-window" id="main-window">
+      <div class="chrome-window-header">
+        <span>✦ net-chef.exe ✦</span>
+        <span class="window-icons">[X] ✨ 📁</span>
+      </div>
+      <div class="window-content">
+        <h1>FRIDGE CHEF</h1>
+        <div class="cyber-intro">✦ insert raw ingredients to begin download... ✦</div>
+        <textarea id="ingredients-input" placeholder="e.g. leftover rice, an egg, some soy sauce, old spinach..."></textarea>
+        <button class="chrome-btn" id="cook-btn">COOK!</button>
+      </div>
+    </div>
+
+    <!-- DOWNLOAD PROGRESS WINDOW -->
+    <div class="chrome-window" id="download-window">
+      <div class="chrome-window-header">
+        <span id="download-status">Download... 0%</span>
+        <span>[X]</span>
+      </div>
+      <div class="window-content">
+        <div class="progress-bar-container">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ERROR WINDOW -->
+    <div class="chrome-window" id="error-window">
+      <div class="chrome-window-header">
+        <span>!! SYSTEM HICCUP !!</span>
+        <span>[X]</span>
+      </div>
+      <div class="window-content">
+        <div id="error-msg">connection lost in the kitchen - try again ?</div>
+        <button class="chrome-btn" id="error-close-btn" style="font-size: 1.2rem; padding: 6px;">OK</button>
+      </div>
+    </div>
+
+    <!-- RECIPE VIEWER WINDOW -->
+    <div class="chrome-window" id="recipe-window">
+      <div class="chrome-window-header">
+        <span>✦ recipe_download.txt ✦</span>
+        <span class="window-icons">✨ 📁 [X]</span>
+      </div>
+      <div class="window-content">
+        <div class="recipe-left">
+          <div class="dish-image">
+            <img id="dish-img" src="" alt="Generated dish photo">
+          </div>
+          <div class="chef-sprite-container">
+            <div class="chef-sprite-shadow"></div>
+            <img class="chef-sprite" src="cyber-chef.png" alt="cyber-chef">
+            <div class="chef-sparkle sparkle-1">✦</div>
+            <div class="chef-sparkle sparkle-2">✧</div>
+            <div class="chef-sparkle sparkle-3">✦</div>
+          </div>
+          <div class="cyber-intro-result" id="recipe-cyber-intro"></div>
+        </div>
+        <div class="recipe-right">
+          <h2 id="recipe-title"></h2>
+          <div class="recipe-stats">
+            <span id="recipe-time"></span> • <span id="recipe-servings"></span>
+          </div>
+          <div class="recipe-section">
+            <h3>Ingredients</h3>
+            <ul id="recipe-ingredients-list"></ul>
+          </div>
+          <div class="recipe-section">
+            <h3>Instructions</h3>
+            <ol id="recipe-instructions-list"></ol>
+          </div>
+          <button class="chrome-btn" id="reset-btn" style="font-size: 1.2rem; padding: 6px; margin-top: auto;">START OVER</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

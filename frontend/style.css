@@ -1,0 +1,458 @@
+/* 
+  Fridge Chef — Y2K Dreamcore CSS 
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&family=VT323&display=swap');
+
+:root {
+  /* Holographic gradient — primary atmosphere */
+  --hologram-pink: #FFB6E1;     /* sparkly bubblegum */
+  --hologram-lavender: #C8B6FF; /* dreamcore lilac */
+  --hologram-blue: #B8D4FF;     /* digital ice */
+  --hologram-mint: #B8F2E6;     /* y2k aqua */
+  --hologram-peach: #FFD6BA;    /* sunset rim light */
+
+  /* Chrome UI — for window frames, buttons, dialogs */
+  --chrome-light: #F5F5FA;      /* window highlight edge */
+  --chrome-base: #D4D4E0;       /* window body */
+  --chrome-shadow: #8A8AA0;     /* window inner shadow */
+  --chrome-border: #4A4A6A;     /* window outline, 1-2px */
+
+  /* Accent / signal colors */
+  --neon-magenta: #FF3DC7;      /* hover, important highlights */
+  --neon-cyan: #3DDCFF;         /* secondary highlights */
+  --soft-cream: #FFF9E6;        /* readable text on dark */
+  --deep-violet: #2A1F4A;       /* readable text on light, body copy */
+
+  /* Sparkle / particle overlay */
+  --sparkle-tint: rgba(255, 182, 225, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  color: var(--deep-violet);
+  background: linear-gradient(110deg,
+    var(--hologram-pink), var(--hologram-lavender),
+    var(--hologram-blue), var(--hologram-mint),
+    var(--hologram-pink));
+  background-size: 300% 100%;
+  animation: shimmer 15s ease-in-out infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Sparkle Background Overlay */
+body::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(255,182,225,0.6) 1px, transparent 2px),
+    radial-gradient(circle at 75% 75%, rgba(255,255,255,0.8) 1px, transparent 2px),
+    radial-gradient(circle at 50% 80%, rgba(255,182,225,0.5) 1px, transparent 2px);
+  background-size: 40px 40px, 60px 60px, 50px 50px;
+  mix-blend-mode: screen;
+  z-index: 0;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.desktop-workspace {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  height: 90vh;
+  z-index: 1;
+}
+
+/* Chrome Window Motif */
+.chrome-window {
+  position: absolute;
+  background: rgba(245, 245, 250, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1.5px solid var(--chrome-border);
+  border-radius: 8px;
+  box-shadow:
+    inset 1px 1px 0 var(--chrome-light),
+    inset -1px -1px 0 var(--chrome-shadow),
+    0 8px 24px rgba(74, 74, 106, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chrome-window-header {
+  background: linear-gradient(180deg, var(--chrome-light) 0%, var(--chrome-base) 100%);
+  border-bottom: 1px solid var(--chrome-border);
+  padding: 4px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  color: var(--deep-violet);
+  user-select: none;
+}
+
+.window-icons {
+  letter-spacing: 4px;
+}
+
+.window-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overflow-y: auto;
+}
+
+/* Specific Windows */
+
+#main-window {
+  width: 90%;
+  max-width: 500px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease;
+}
+
+#main-window.loading {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  margin: 0;
+  text-align: center;
+  text-shadow: -1.5px 0 0 var(--neon-magenta), 1.5px 0 0 var(--neon-cyan);
+}
+
+.cyber-intro {
+  font-family: 'VT323', monospace;
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--deep-violet);
+  margin-bottom: 10px;
+}
+
+textarea {
+  width: 100%;
+  height: 120px;
+  background: var(--soft-cream);
+  border: 1.5px solid var(--chrome-border);
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1);
+  border-radius: 4px;
+  padding: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  resize: none;
+  outline: none;
+}
+
+button.chrome-btn {
+  background: linear-gradient(180deg, var(--chrome-light) 0%, var(--chrome-base) 100%);
+  border: 1.5px solid var(--chrome-border);
+  border-radius: 4px;
+  padding: 12px;
+  font-family: 'VT323', monospace;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow:
+    inset 1px 1px 0 var(--chrome-light),
+    inset -1px -1px 0 var(--chrome-shadow),
+    0 4px 6px rgba(0,0,0,0.1);
+  transition: all 0.2s ease;
+  color: var(--deep-violet);
+}
+
+button.chrome-btn:hover {
+  box-shadow:
+    inset 1px 1px 0 var(--chrome-light),
+    inset -1px -1px 0 var(--chrome-shadow),
+    0 0 12px var(--neon-magenta);
+}
+
+button.chrome-btn:active {
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.2);
+  transform: translateY(2px);
+}
+
+/* Download Progress Window */
+#download-window {
+  width: 300px;
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  display: none; /* hidden by default */
+}
+
+#download-window .window-content {
+  padding: 15px;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 20px;
+  background: var(--soft-cream);
+  border: 1.5px solid var(--chrome-border);
+  box-shadow: inset 1px 1px 3px rgba(0,0,0,0.2);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--neon-cyan);
+  width: 0%;
+  transition: width 0.4s ease;
+  box-shadow: inset 0 0 5px rgba(255,255,255,0.5);
+}
+
+/* Error Window */
+#error-window {
+  width: 320px;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  display: none;
+}
+
+#error-msg {
+  font-family: 'VT323', monospace;
+  font-size: 1.2rem;
+  color: #d90429;
+  text-align: center;
+}
+
+/* Recipe Viewer Window */
+#recipe-window {
+  width: 95%;
+  max-width: 800px;
+  max-height: 85vh;
+  top: 45%;
+  left: 50%;
+  transform: translate(-45%, -50%); /* slightly offset */
+  z-index: 5;
+  display: none;
+}
+
+#recipe-window .window-content {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.recipe-left {
+  flex: 1;
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.recipe-right {
+  flex: 2;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.dish-image {
+  width: 100%;
+  border-radius: 8px;
+  border: 2px solid var(--chrome-border);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  /* iridescent film effect on image container */
+  position: relative;
+}
+
+.dish-image img {
+  width: 100%;
+  display: block;
+  border-radius: 6px;
+}
+
+.dish-image::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(255,182,225,0.2), rgba(184,212,255,0.2));
+  mix-blend-mode: color;
+  pointer-events: none;
+  border-radius: 6px;
+}
+
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  margin: 0;
+  color: var(--deep-violet);
+  text-shadow: -1px 0 0 var(--neon-magenta), 1px 0 0 var(--neon-cyan);
+  line-height: 1.1;
+}
+
+.recipe-stats {
+  display: flex;
+  gap: 15px;
+  font-family: 'VT323', monospace;
+  font-size: 1.2rem;
+  background: rgba(255,255,255,0.4);
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+.recipe-section h3 {
+  margin: 0 0 5px 0;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+ul, ol {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.5;
+}
+
+.cyber-intro-result {
+  font-style: italic;
+  font-size: 0.95rem;
+  color: #4A4A6A;
+  margin-top: auto;
+}
+
+/* ✦ Cyber-Chef Sprite ✦ */
+
+.chef-sprite-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 120px;
+  margin: 5px 0;
+}
+
+.chef-sprite {
+  width: 90px;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  animation: chef-bob 1.2s ease-in-out infinite, chef-sway 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(255, 61, 199, 0.4));
+  position: relative;
+  z-index: 2;
+}
+
+/* Ground shadow that scales opposite to the bob */
+.chef-sprite-shadow {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 10px;
+  background: radial-gradient(ellipse, rgba(42, 31, 74, 0.35) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: shadow-pulse 1.2s ease-in-out infinite;
+  z-index: 1;
+}
+
+/* Bobbing — video game idle */
+@keyframes chef-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Subtle body sway */
+@keyframes chef-sway {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-8px) rotate(1.5deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(-8px) rotate(-1.5deg); }
+}
+
+/* Shadow scales when character is higher */
+@keyframes shadow-pulse {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.5; }
+  50% { transform: translateX(-50%) scale(0.7); opacity: 0.25; }
+}
+
+/* Floating sparkles */
+.chef-sparkle {
+  position: absolute;
+  font-size: 14px;
+  color: var(--neon-magenta);
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+}
+
+.sparkle-1 {
+  top: 10px;
+  right: 25%;
+  animation: sparkle-float 2.5s ease-in-out infinite 0s;
+}
+
+.sparkle-2 {
+  top: 30px;
+  left: 20%;
+  animation: sparkle-float 2.5s ease-in-out infinite 0.8s;
+  color: var(--neon-cyan);
+}
+
+.sparkle-3 {
+  top: 5px;
+  left: 35%;
+  animation: sparkle-float 2.5s ease-in-out infinite 1.6s;
+}
+
+@keyframes sparkle-float {
+  0% { opacity: 0; transform: translateY(10px) scale(0.5); }
+  30% { opacity: 1; transform: translateY(-5px) scale(1); }
+  70% { opacity: 1; transform: translateY(-15px) scale(1); }
+  100% { opacity: 0; transform: translateY(-25px) scale(0.3); }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .chef-sprite,
+  .chef-sprite-shadow,
+  .chef-sparkle {
+    animation: none;
+  }
+  .chef-sprite { transform: none; }
+  .chef-sprite-shadow { transform: translateX(-50%) scale(1); opacity: 0.4; }
+  .chef-sparkle { display: none; }
+}
+
+@media (max-width: 600px) {
+  #recipe-window .window-content {
+    flex-direction: column;
+  }
+  #recipe-window {
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
